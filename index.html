@@ -5,246 +5,679 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Plot the Evidence — Primary-Data Visual Investigations</title>
 <meta name="description" content="Everyday myths vs. millions of raw public records. Open data, open code — check our math." />
+<link rel="canonical" href="https://plottheevidence.com/" />
 <link rel="icon" type="image/png" href="./assets/avatar.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Plot the Evidence" />
+<meta property="og:title" content="Plot the Evidence — Primary-Data Visual Investigations" />
+<meta property="og:description" content="Everyday myths vs. millions of raw public records. Open data, open code — check our math." />
+<meta property="og:url" content="https://plottheevidence.com/" />
+<meta property="og:image" content="https://plottheevidence.com/assets/ep01-thumb.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plot the Evidence — Primary-Data Visual Investigations" />
+<meta name="twitter:description" content="Everyday myths vs. millions of raw public records. Open data, open code — check our math." />
+<meta name="twitter:image" content="https://plottheevidence.com/assets/ep01-thumb.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap" rel="stylesheet" />
+
 <style>
   :root {
-    --bg: #0B1018;
-    --panel: #131B29;
-    --paper: #F6EFE0;
+    --paper: #F5F0E4;
+    --sheet: #FAF7F0;
+    --tint: #ECE5D5;
     --ink: #16181D;
-    --border: rgba(248, 250, 252, 0.10);
-    --text: #F8FAFC;
-    --muted: #94A3B8;
-    --crimson: #E5322D;
-    --teal: #2DD4BF;
+    --ink-2: #3D434F;
+    --muted: #666C78;
+    --rule: rgba(22, 24, 29, 0.14);
+    --rule-strong: rgba(22, 24, 29, 0.28);
+    --crimson: #D62828;
+    --crimson-dark: #B01E1E;
+    --teal: #0F766E;
+    --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background:
-      radial-gradient(circle at 82% 12%, rgba(45, 212, 191, 0.08), transparent 40%),
-      radial-gradient(circle at 12% 18%, rgba(229, 50, 45, 0.09), transparent 42%),
-      var(--bg);
-    color: var(--text);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
     line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 48px 24px 72px; }
-  .hero {
+  a { color: inherit; }
+
+  .masthead-band {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, rgba(22, 24, 29, 0.036) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 24, 29, 0.036) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .utility-strip {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 28px;
-    padding-bottom: 36px;
-    border-bottom: 1px solid var(--border);
-  }
-  .avatar {
-    width: 104px;
-    height: 104px;
-    border-radius: 50%;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 2px rgba(246,239,224,0.22);
-    background: var(--paper);
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .eyebrow {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 6px;
+    color: var(--muted);
   }
-  h1 {
-    font-size: clamp(28px, 4vw, 40px);
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    font-weight: 800;
-  }
-  .tagline {
-    margin-top: 10px;
-    font-size: 17px;
-    color: #CBD5E1;
-    max-width: 62ch;
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-  }
-  .btn {
+  .utility-left {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.15s ease, opacity 0.15s ease;
   }
-  .btn:hover { transform: translateY(-1px); opacity: 0.94; }
-  .btn-primary { background: var(--crimson); color: #FFFFFF; }
-  .btn-secondary { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
-  .section-head {
+  .utility-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--crimson);
+    display: inline-block;
+  }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 28px;
+    padding: 34px 0 32px;
+    position: relative;
+  }
+  .masthead::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .avatar-note {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    background: var(--sheet);
+    padding: 4px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    transform: rotate(-1.6deg);
+    box-shadow: 3px 4px 0 rgba(22, 24, 29, 0.11);
+  }
+  .avatar-note::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--crimson);
+    border: 1px solid #8C1515;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+  }
+  .avatar-note img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 1px;
+  }
+
+  .brand-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 4.4vw, 50px);
+    font-weight: 600;
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  h1 .dot { color: var(--crimson); }
+  .tagline {
+    margin-top: 8px;
+    font-size: 16.5px;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  .masthead-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .masthead-nav a {
+    text-decoration: none;
+    color: var(--ink-2);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .masthead-nav a:hover {
+    color: var(--crimson);
+    border-bottom-color: var(--crimson);
+  }
+  .nav-sep {
+    width: 1px;
+    height: 13px;
+    background: var(--rule-strong);
+  }
+
+  .main-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 28px 64px;
+  }
+
+  .section-bar {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin: 40px 0 18px;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+    border-bottom: 1.5px solid var(--ink);
   }
-  .section-head h2 {
-    font-size: 14px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  .section-bar h2 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
+    color: var(--ink);
   }
-  .ep-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 28px;
-    position: relative;
+  .section-note {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .episodes-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .dossier {
+    background: var(--sheet);
+    border: 1px solid var(--rule-strong);
+    border-top: 3px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 5px 5px 0 rgba(22, 24, 29, 0.07);
     overflow: hidden;
   }
-  .ep-card::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-    background: var(--crimson);
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: minmax(310px, 44%) 1fr;
+    gap: 28px;
+    padding: 26px 28px;
+    align-items: center;
   }
-  .ep-meta {
+  .dossier-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .dossier-media {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    background: #14171F;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .media-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #14171F;
+  }
+  .media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .dossier-media:hover .media-frame img {
+    transform: scale(1.025);
+  }
+  .media-plate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #16181D;
+    border-top: 1px solid rgba(250, 247, 240, 0.12);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .plate-meta {
+    color: rgba(250, 247, 240, 0.78);
+  }
+  .plate-action {
+    color: #FF6B6B;
+    font-weight: 600;
+  }
+  .dossier-media:hover .plate-action {
+    color: #FFFFFF;
+  }
+
+  .dossier-kicker {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
     align-items: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
     color: var(--muted);
     margin-bottom: 10px;
   }
-  .pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: rgba(45, 212, 191, 0.12);
-    color: var(--teal);
-    border: 1px solid rgba(45, 212, 191, 0.28);
+  .kicker-id {
+    background: var(--crimson);
+    color: #FFFFFF;
     font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
   }
-  .ep-card h3 {
-    font-size: 22px;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    margin-bottom: 10px;
+  .kicker-sep { opacity: 0.45; }
+
+  .dossier-body h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2.3vw, 31px);
+    font-weight: 600;
+    line-height: 1.17;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 12px;
   }
-  .ep-card p {
-    color: #CBD5E1;
-    font-size: 15px;
-    margin-bottom: 18px;
-    max-width: 72ch;
+  .dossier-summary {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink-2);
+    margin-bottom: 20px;
+    max-width: 64ch;
   }
-  .ep-links {
+  .dossier-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
   }
-  .stats-grid {
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 3px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: var(--sheet);
+    border: 1px solid var(--ink);
+  }
+  .btn-ink:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFFFF;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: rgba(22, 24, 29, 0.04);
+  }
+  .action-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--crimson-dark);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(176, 30, 30, 0.35);
+    padding: 3px 0;
+    margin-left: 4px;
+  }
+  .action-link:hover {
+    border-bottom-color: var(--crimson-dark);
+  }
+
+  .ledger-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
-    margin-top: 28px;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--tint);
+    border-top: 1px solid var(--rule);
   }
-  .stat {
-    background: rgba(19, 27, 41, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px 18px;
+  .ledger-cell {
+    padding: 16px 22px;
+    border-right: 1px solid var(--rule);
   }
-  .stat-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--paper);
+  .ledger-cell:last-child { border-right: none; }
+  .ledger-val {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.02em;
   }
-  .stat-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .ledger-lbl {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  .method-section {
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 2px solid var(--ink);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .method-kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .method-intro h2 {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .method-intro p {
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .method-list {
+    border-top: 1px solid var(--rule);
+  }
+  .method-row {
+    display: grid;
+    grid-template-columns: 44px 190px 1fr;
+    gap: 16px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .method-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .method-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .method-desc {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+
   footer {
     margin-top: 56px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-strong);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    font-size: 13px;
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--muted);
   }
-  footer a { color: #CBD5E1; text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  @media (max-width: 640px) {
-    .hero { flex-direction: column; align-items: flex-start; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  footer a {
+    text-decoration: none;
+    color: var(--ink-2);
+  }
+  footer a:hover {
+    color: var(--crimson);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .masthead {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .dossier-grid {
+      grid-template-columns: 1fr;
+      padding: 20px;
+      gap: 20px;
+    }
+    .ledger-strip {
+      grid-template-columns: 1fr;
+    }
+    .ledger-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger-cell:last-child { border-bottom: none; }
+    .method-section {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .method-row {
+      grid-template-columns: 36px 1fr;
+      gap: 6px 12px;
+    }
+    .method-desc {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .wrap, .main-wrap { padding-left: 18px; padding-right: 18px; }
+    .utility-right, .nav-sep { display: none; }
+    .masthead-nav { gap: 10px 14px; }
+    .brand-lockup { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .avatar-note { width: 72px; height: 72px; }
+    .dossier-actions { flex-direction: column; align-items: stretch; }
+    .dossier-actions .btn { justify-content: center; }
+    .action-link { margin-left: 0; text-align: center; padding: 8px 0; }
   }
 </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero">
-      <div class="avatar">
-        <img src="./assets/avatar.png" alt="Plot the Evidence" />
+  <div class="masthead-band">
+    <div class="wrap">
+      <div class="utility-strip">
+        <span class="utility-left"><span class="utility-dot" aria-hidden="true"></span>ARCHIVE &middot; PRIMARY PUBLIC MICRODATA</span>
+        <span class="utility-right">OPEN DATA &middot; OPEN CODE &middot; SHA-256 VERIFIED</span>
       </div>
-      <div>
-        <div class="eyebrow">@plottheevidence · Open-Source Data Journalism</div>
-        <h1>Plot the Evidence</h1>
-        <p class="tagline">
-          Everyday myths vs. millions of raw public records. Open data, open code — check our math.
+
+      <header class="masthead">
+        <div class="brand-lockup">
+          <div class="avatar-note">
+            <img src="./assets/avatar.png" alt="Plot the Evidence" />
+          </div>
+          <div>
+            <div class="brand-kicker">@plottheevidence &middot; Data Journalism</div>
+            <h1>Plot the Evidence<span class="dot">.</span></h1>
+            <p class="tagline">
+              Everyday myths vs. millions of raw public records. Open data, open code &mdash; check our math.
+            </p>
+          </div>
+        </div>
+
+        <nav class="masthead-nav" aria-label="Primary">
+          <a href="#episodes">Episodes</a>
+          <a href="#methodology">Methodology</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a href="https://www.youtube.com/@plottheevidence" target="_blank" rel="noopener">YouTube &#8599;</a>
+          <a href="https://github.com/plottheevidence" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <div class="section-bar" id="episodes">
+      <h2>Published Investigations &amp; Interactive Evidence</h2>
+      <span class="section-note">01 Dossier &middot; Verified</span>
+    </div>
+
+    <div class="episodes-stack">
+    <!-- EPISODES:START -->
+    <article class="dossier">
+      <div class="dossier-grid">
+        <a class="dossier-media" href="https://youtu.be/ZiP09AOFESk" target="_blank" rel="noopener" aria-label="Major vs. University: What 2026 Federal Data Reveals About College ROI">
+          <div class="media-frame">
+            <img src="./assets/ep01-thumb.jpg" alt="EP01 — Major vs. University: What 2026 Federal Data Reveals About College ROI" loading="lazy" />
+          </div>
+          <div class="media-plate">
+            <span class="plate-meta">EP01 &middot; 18:46</span>
+            <span class="plate-action">&#9654; WATCH ON YOUTUBE</span>
+          </div>
+        </a>
+        <div class="dossier-body">
+          <div class="dossier-kicker">
+            <span class="kicker-id">EP01</span>
+            <span>2026-12-10</span>
+            <span class="kicker-sep">/</span>
+            <span>U.S. Dept. of Education College Scorecard (2026) · U.S. BLS (2025–2035)</span>
+          </div>
+          <h3>Major vs. University: What 2026 Federal Data Reveals About College ROI</h3>
+          <p class="dossier-summary">Full Python reproducibility pipeline, SHA-256 source manifest, and an interactive 77-major explorer comparing 1-year, 5-year, and 7-year inflation-adjusted median earnings across U.S. bachelor&#x27;s fields.</p>
+          <div class="dossier-actions">
+            <a class="btn btn-ink" href="/ep01-college-roi/77_major_explorer.html">Launch 77-Major Explorer &rarr;</a>
+            <a class="btn btn-outline" href="https://github.com/plottheevidence/ep01-college-roi" target="_blank" rel="noopener">Code &amp; Data on GitHub &#8599;</a>
+            <a class="action-link" href="https://youtu.be/ZiP09AOFESk" target="_blank" rel="noopener">Watch Episode &#8599;</a>
+          </div>
+        </div>
+      </div>
+      <div class="ledger-strip">
+        <div class="ledger-cell">
+          <div class="ledger-val">61.7% vs 20.4%</div>
+          <div class="ledger-lbl">Major vs. school out-of-sample R² across 24,735 bachelor&#x27;s programs</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-val">8.07% vs 9.07%</div>
+          <div class="ledger-lbl">Back-solved ED interest rate across 7,155 master&#x27;s rows (±$0.50)</div>
+        </div>
+        <div class="ledger-cell">
+          <div class="ledger-val">59.2% of Campuses</div>
+          <div class="ledger-lbl">Dropouts owe &gt;100% of original $5,500 median loan 4 yrs later</div>
+        </div>
+      </div>
+    </article>
+    <!-- EPISODES:END -->
+    </div>
+
+    <section class="method-section" id="methodology" aria-label="Verification principles">
+      <div class="method-intro">
+        <div class="method-kicker">Audit Standard</div>
+        <h2>Check Our Math.</h2>
+        <p>
+          Narratives are cheap; public microdata receipts are falsifiable. Every episode ships the exact upstream federal files, Python scripts, and validation checks used on screen.
         </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://www.youtube.com/@plottheevidence" target="_blank" rel="noopener">YouTube Channel</a>
-          <a class="btn btn-secondary" href="https://github.com/plottheevidence" target="_blank" rel="noopener">GitHub Organization</a>
+      </div>
+      <div class="method-list">
+        <div class="method-row">
+          <span class="method-num">01</span>
+          <span class="method-title">100% Primary Microdata</span>
+          <span class="method-desc">Built directly from official government releases and institutional ledgers, never recycled secondary headlines.</span>
+        </div>
+        <div class="method-row">
+          <span class="method-num">02</span>
+          <span class="method-title">SHA-256 Provenance</span>
+          <span class="method-desc">Every raw downloaded dataset and generated CSV table is cryptographically hashed in a public manifest.</span>
+        </div>
+        <div class="method-row">
+          <span class="method-num">03</span>
+          <span class="method-title">Offline-Ready Open Code</span>
+          <span class="method-desc">Re-run our cross-validation pipelines locally in Python or inspect all numbers in standalone browser explorers.</span>
         </div>
       </div>
     </section>
 
-    <div class="section-head">
-      <h2>Published Episodes &amp; Interactive Evidence</h2>
-    </div>
-
-    <!-- EPISODES:START -->
-    <article class="ep-card">
-      <div class="ep-meta">
-        <span class="pill">EP01</span>
-        <span>U.S. Dept. of Education College Scorecard (2026) · U.S. BLS (2025–2035)</span>
-      </div>
-      <h3>Major vs. University: What 2026 Federal Data Reveals About College ROI</h3>
-      <p>
-        Full Python reproducibility pipeline, SHA-256 source manifest, and an interactive 77-major explorer comparing 1-year, 5-year, and 7-year inflation-adjusted median earnings across U.S. bachelor&#x27;s fields.
-      </p>
-      <div class="ep-links">
-        <a class="btn btn-primary" href="/ep01-college-roi/77_major_explorer.html">Launch 77-Major Explorer</a>
-        <a class="btn btn-secondary" href="https://github.com/plottheevidence/ep01-college-roi" target="_blank" rel="noopener">Code &amp; Raw Sources on GitHub</a>
-      </div>
-    </article>
-    <!-- EPISODES:END -->
-
-    <section class="stats-grid" aria-label="Verification principles">
-      <div class="stat">
-        <div class="stat-val">100% Primary</div>
-        <div class="stat-lbl">Built directly from raw federal microdata, never recycled headlines.</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">SHA-256</div>
-        <div class="stat-lbl">Every downloaded source file &amp; output table is cryptographically tracked.</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">Open Code</div>
-        <div class="stat-lbl">Re-run our Python cleaning, cross-validation, and checks from scratch.</div>
-      </div>
-    </section>
-
     <footer>
-      <span>Plot the Evidence · Primary-Data Visual Investigations</span>
-      <span><a href="https://www.youtube.com/@plottheevidence" target="_blank" rel="noopener">youtube.com/@plottheevidence</a> · <a href="https://github.com/plottheevidence" target="_blank" rel="noopener">github.com/plottheevidence</a></span>
+      <span>Plot the Evidence &middot; Primary-Data Visual Investigations</span>
+      <span class="footer-links">
+        <a href="mailto:contact@plottheevidence.com">contact@plottheevidence.com</a>
+        <a href="https://www.youtube.com/@plottheevidence" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/plottheevidence" target="_blank" rel="noopener">GitHub</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </span>
     </footer>
   </main>
 </body>
